@@ -1,0 +1,98 @@
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconcile AI | مغایرت‌گیری هوشمند</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">R</div>
+      <div><b>Reconcile AI</b><small>هوشمندسازی حسابداری</small></div>
+    </div>
+    <div class="nav active">▦　 داشبورد</div>
+    <div class="nav">⇄　 مغایرت‌گیری جدید</div>
+    <div class="nav">▤　 گزارش‌ها</div>
+    <div class="nav">⚙　 تنظیمات</div>
+    <div class="side-note">نسخه آزمایشی ۰.۱</div>
+  </aside>
+  <main>
+    <header>
+      <div>
+        <span class="eyebrow">سامانه تطبیق و تحلیل مالی</span>
+        <h1>مغایرت‌گیری بانکی</h1>
+        <p>دو فایل را بارگذاری کنید تا تراکنش‌ها بررسی و تطبیق داده شوند.</p>
+      </div>
+      <div class="avatar">ح</div>
+    </header>
+    <section class="stats">
+      <div class="stat"><span>وضعیت سامانه</span><strong class="green">آماده دریافت فایل</strong></div>
+      <div class="stat"><span>نوع ورودی</span><strong>بانک + دفاتر</strong></div>
+      <div class="stat"><span>فرمت‌های نسخه اول</span><strong>Excel / CSV / TXT</strong></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head">
+        <div><h2>ایجاد مغایرت‌گیری جدید</h2><p>فایل‌ها می‌توانند از نرم‌افزارهای حسابداری مختلف صادر شده باشند.</p></div>
+        <span class="step">مرحله ۱ از ۳</span>
+      </div>
+      <form id="uploadForm">
+        <div class="upload-grid">
+          <label class="upload-card bank">
+            <div class="file-icon">▤</div>
+            <h3>صورت‌حساب بانکی</h3>
+            <p>فایل گردش حساب دریافت‌شده از بانک</p>
+            <input type="file" id="bankFile" name="bank_file" accept=".xlsx,.xls,.csv,.txt" required>
+            <span class="choose">انتخاب فایل بانک</span>
+            <small id="bankName">هنوز فایلی انتخاب نشده</small>
+          </label>
+          <label class="upload-card books">
+            <div class="file-icon">▥</div>
+            <h3>صورت‌حساب نرم‌افزار حسابداری</h3>
+            <p>گردش حساب معین بانک از هر نرم‌افزار</p>
+            <input type="file" id="booksFile" name="books_file" accept=".xlsx,.xls,.csv,.txt" required>
+            <span class="choose">انتخاب فایل حسابداری</span>
+            <small id="booksName">هنوز فایلی انتخاب نشده</small>
+          </label>
+        </div>
+        <div class="hint">ⓘ فایل‌ها باید مربوط به یک حساب بانکی و دوره زمانی یکسان باشند. فایل‌ها در این نمونه فقط در حافظه موقت برنامه پردازش می‌شوند.</div>
+        <button class="primary" type="submit" id="previewBtn">بررسی فایل‌ها و تشخیص ستون‌ها　 ←</button>
+      </form>
+    </section>
+    <section class="panel hidden" id="mappingPanel">
+      <div class="panel-head">
+        <div><h2>بررسی و نگاشت ستون‌ها</h2><p>سامانه نام ستون‌ها را حدس زده است. موارد را بررسی و در صورت نیاز اصلاح کنید.</p></div>
+        <span class="step">مرحله ۲ از ۳</span>
+      </div>
+      <div id="mappingArea"></div>
+      <button class="primary" id="runBtn">تأیید و اجرای مغایرت‌گیری　 ←</button>
+    </section>
+    <section class="panel hidden" id="resultsPanel">
+      <div class="panel-head">
+        <div><h2>نتیجه مغایرت‌گیری</h2><p>تطبیق‌های پیشنهادی را بررسی کنید. نتیجه جایگزین تأیید نهایی حسابدار نیست.</p></div>
+        <span class="step">مرحله ۳ از ۳</span>
+      </div>
+      <div class="result-stats" id="resultStats"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>وضعیت</th><th>تاریخ بانک</th><th>شرح بانک</th><th>مبلغ بانک</th>
+              <th>تاریخ دفاتر</th><th>شرح دفاتر</th><th>مبلغ دفاتر</th><th>دلیل</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody"></tbody>
+        </table>
+      </div>
+      <a class="download" id="exportLink">دانلود گزارش Excel</a>
+    </section>
+    <div id="message" class="message hidden"></div>
+    <footer>Reconcile AI · ابزار کمکی مغایرت‌گیری بانکی</footer>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
